@@ -144,7 +144,7 @@ window.remoteHosts = (() => {
 '@
 
 # Replacements: @('was', 'becomes').
-# %Name% stands for a name the minifier made up (like Mo, Vo, Lo) - those differ between
+# %Name% stands for a name the minifier made up (like Mo, we.LN, (0,we.m$)) - those differ between
 # GitHub Desktop versions. The same %Name% in 'becomes' is put back as it was found.
 
 # main.js: menu labels. __rh is the host name sent by renderer.js ("GitHub", "GitLab", ...).
@@ -221,7 +221,9 @@ function Apply-Changes($text, $changes, $file) {
       $name = $m.Groups[1].Value
       if ($names.ContainsKey($name)) { return '\k<' + $name + '>' }
       $names[$name] = $true
-      return '(?<' + $name + '>[\w$]+)'
+      # Mo, or a module export: we.LN, or a call of one: (0,we.m$) - GitHub Desktop 3.7+
+      # (but not this.state)
+      return '(?<' + $name + '>\(0,[\w$]+(?:\.[\w$]+)+\)|(?!this\b)[\w$]+(?:\.[\w$]+)*)'
     })
 
     $found = [regex]::Matches($text, $pattern)

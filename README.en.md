@@ -51,4 +51,4 @@ Minified names (`Mo`, `Vo`, `Lo`, …) differ between GitHub Desktop versions, s
 
 Every "before" must be found exactly once — otherwise the script changes nothing and reports what was not found. That means the code itself changed in this GitHub Desktop version and the pair needs to be updated.
 
-Tested on GitHub Desktop 3.6.6, 3.6.7, 3.6.10 and 3.6.11.
+Tested on GitHub Desktop 3.6.6, 3.6.7, 3.6.10, 3.6.11 and 3.7.1.
