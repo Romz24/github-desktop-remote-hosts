@@ -22,7 +22,7 @@ The Branch → … items are enabled only for a published branch; if the default
 
 ## Installation
 
-Unpack the archive, close GitHub Desktop and run `patch.bat`. Nothing needs to be installed — it is a PowerShell script, and PowerShell ships with Windows 10/11.
+Download the [latest version](https://github.com/Romz24/github-desktop-remote-hosts/releases/latest/download/github-desktop-remote-hosts.zip), unpack it, close GitHub Desktop and run `patch.bat`. Nothing needs to be installed — it is a PowerShell script, and PowerShell ships with Windows 10/11.
 
 The newest `%LOCALAPPDATA%\GitHubDesktop\app-x.y.z` folder is patched; you can pass a path explicitly:
 

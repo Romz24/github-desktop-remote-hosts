@@ -22,7 +22,7 @@
 
 ## Установка
 
-Распаковать архив, закрыть GitHub Desktop и запустить `patch.bat`. Ничего ставить не нужно — скрипт на PowerShell, который есть в Windows 10/11.
+Скачать [архив последней версии](https://github.com/Romz24/github-desktop-remote-hosts/releases/latest/download/github-desktop-remote-hosts.zip), распаковать, закрыть GitHub Desktop и запустить `patch.bat`. Ничего ставить не нужно — скрипт на PowerShell, который есть в Windows 10/11.
 
 Патчится самая новая папка `%LOCALAPPDATA%\GitHubDesktop\app-x.y.z`; можно указать путь явно:
 

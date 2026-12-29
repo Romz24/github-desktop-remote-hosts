@@ -1,0 +1,54 @@
+# Publishes a release when patch.ps1 or patch.bat has changed since the last one.
+# The version is the last tag + 1 (v1.0, v1.1, ...). For a new major version push a tag
+# such as v2.0 with its release by hand, and the numbering goes on from there.
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # tags and history for the version and the release notes
+
+      - name: Check patch.ps1 syntax
+        shell: pwsh
+        run: |
+          $errors = $null
+          [void][Management.Automation.Language.Parser]::ParseFile("$PWD/patch.ps1", [ref]$null, [ref]$errors)
+          $errors | ForEach-Object { Write-Host "::error file=patch.ps1,line=$($_.Extent.StartLineNumber)::$($_.Message)" }
+          if ($errors) { exit 1 }
+
+      - name: Publish release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          last=$(git tag --list 'v[0-9]*.[0-9]*' --merged HEAD --sort=-v:refname | sed -n 1p)
+          if [ -z "$last" ]; then
+            next=v1.0
+            range=HEAD
+          elif git diff --quiet "$last" HEAD -- patch.ps1 patch.bat; then
+            echo "The patch has not changed since $last, no release needed."
+            exit 0
+          else
+            next="${last%.*}.$(( ${last##*.} + 1 ))"
+            range="$last..HEAD"
+          fi
+
+          zip=github-desktop-remote-hosts.zip
+          git archive --prefix=github-desktop-remote-hosts/ -o "$zip" HEAD patch.bat patch.ps1 README.md README.en.md
+          git log --format='- %s' "$range" -- patch.ps1 patch.bat > notes.md
+          gh release create "$next" "$zip" --target "$GITHUB_SHA" --title "$next" --notes-file notes.md
